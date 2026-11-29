@@ -25,9 +25,10 @@ def apply_theme(dark_mode):
         .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
         .stApp button:not([role="switch"]), .stApp button:not([role="switch"]) * {background-color:#292b35 !important;color:#f4f4f6 !important;border-color:#484b58 !important;}
         [data-testid="stHeader"] {background:rgba(16,17,22,.92) !important;}
-        [data-testid="stHeader"] button, [data-testid="stHeader"] [role="button"], [data-testid="stToolbar"] button, [data-testid="stToolbarActions"] button {color:#ffffff !important;opacity:1 !important;background-color:#292b35 !important;border-color:#484b58 !important;}
-        [data-testid="stHeader"] button svg, [data-testid="stHeader"] [role="button"] svg, [data-testid="stToolbar"] button svg, [data-testid="stToolbarActions"] button svg {filter:brightness(0) invert(1) !important;opacity:1 !important;}
-        [data-testid="stHeader"] button :is(span,div), [data-testid="stHeader"] [role="button"] :is(span,div), [data-testid="stToolbar"] button :is(span,div), [data-testid="stToolbarActions"] button :is(span,div) {color:#ffffff !important;opacity:1 !important;}
+        .stAppHeader button, .stAppHeader [role="button"], .stAppToolbar button, [data-testid="stHeader"] button, [data-testid="stHeader"] [role="button"], [data-testid="stToolbar"] button, [data-testid="stToolbarActions"] button {color:#ffffff !important;opacity:1 !important;background-color:#292b35 !important;border-color:#484b58 !important;}
+        .stAppHeader svg, .stAppToolbar svg, [data-testid="stHeader"] svg, [data-testid="stToolbar"] svg {filter:brightness(0) invert(1) !important;opacity:1 !important;}
+        .stAppHeader svg *, .stAppToolbar svg *, [data-testid="stHeader"] svg *, [data-testid="stToolbar"] svg * {opacity:1 !important;}
+        .stAppHeader span, .stAppToolbar span, [data-testid="stHeader"] span, [data-testid="stToolbar"] span {color:#ffffff !important;opacity:1 !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#191a21 !important;border-color:#30313a !important;}
         [data-testid="stAlert"], [data-testid="stAlert"] *, [role="alert"], [role="alert"] *, [data-baseweb="notification"], [data-baseweb="notification"] * {background-color:#202b3b !important;color:#f4f4f6 !important;border-color:#35465d !important;}
         .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
@@ -57,9 +58,10 @@ def apply_theme(dark_mode):
         .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
         .stApp button:not([role="switch"]), .stApp button:not([role="switch"]) * {background-color:#ffffff !important;color:#202127 !important;border-color:#d5d7dc !important;}
         [data-testid="stHeader"] {background:rgba(245,246,248,.94) !important;}
-        [data-testid="stHeader"] button, [data-testid="stHeader"] [role="button"], [data-testid="stToolbar"] button, [data-testid="stToolbarActions"] button {color:#202127 !important;opacity:1 !important;background-color:#ffffff !important;border-color:#d5d7dc !important;}
-        [data-testid="stHeader"] button svg, [data-testid="stHeader"] [role="button"] svg, [data-testid="stToolbar"] button svg, [data-testid="stToolbarActions"] button svg {filter:none !important;opacity:1 !important;}
-        [data-testid="stHeader"] button :is(span,div), [data-testid="stHeader"] [role="button"] :is(span,div), [data-testid="stToolbar"] button :is(span,div), [data-testid="stToolbarActions"] button :is(span,div) {color:#202127 !important;opacity:1 !important;}
+        .stAppHeader button, .stAppHeader [role="button"], .stAppToolbar button, [data-testid="stHeader"] button, [data-testid="stHeader"] [role="button"], [data-testid="stToolbar"] button, [data-testid="stToolbarActions"] button {color:#202127 !important;opacity:1 !important;background-color:#ffffff !important;border-color:#d5d7dc !important;}
+        .stAppHeader svg, .stAppToolbar svg, [data-testid="stHeader"] svg, [data-testid="stToolbar"] svg {filter:none !important;opacity:1 !important;}
+        .stAppHeader svg *, .stAppToolbar svg *, [data-testid="stHeader"] svg *, [data-testid="stToolbar"] svg * {opacity:1 !important;}
+        .stAppHeader span, .stAppToolbar span, [data-testid="stHeader"] span, [data-testid="stToolbar"] span {color:#202127 !important;opacity:1 !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#ffffff !important;border-color:#dfe1e6 !important;}
         [data-testid="stAlert"], [data-testid="stAlert"] *, [role="alert"], [role="alert"] *, [data-baseweb="notification"], [data-baseweb="notification"] * {background-color:#eaf3ff !important;color:#202127 !important;border-color:#d7e8ff !important;}
         .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
