@@ -25,10 +25,11 @@ def apply_theme(dark_mode):
         .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
         .stApp button:not([role="switch"]), .stApp button:not([role="switch"]) * {background-color:#292b35 !important;color:#f4f4f6 !important;border-color:#484b58 !important;}
         [data-testid="stHeader"] {background:rgba(16,17,22,.92) !important;}
-        .stAppHeader button, .stAppHeader [role="button"], .stAppToolbar button, [data-testid="stHeader"] button, [data-testid="stHeader"] [role="button"], [data-testid="stToolbar"] button, [data-testid="stToolbarActions"] button {color:#ffffff !important;opacity:1 !important;background-color:#292b35 !important;border-color:#484b58 !important;}
-        .stAppHeader svg, .stAppToolbar svg, [data-testid="stHeader"] svg, [data-testid="stToolbar"] svg {filter:brightness(0) invert(1) !important;opacity:1 !important;}
-        .stAppHeader svg *, .stAppToolbar svg *, [data-testid="stHeader"] svg *, [data-testid="stToolbar"] svg * {opacity:1 !important;}
-        .stAppHeader span, .stAppToolbar span, [data-testid="stHeader"] span, [data-testid="stToolbar"] span {color:#ffffff !important;opacity:1 !important;}
+        .stAppHeader, .stAppToolbar, [data-testid="stHeader"], [data-testid="stToolbar"] {opacity:1 !important;}
+        .stAppHeader button, .stAppToolbar button, [data-testid="stHeader"] button, [data-testid="stToolbar"] button, #MainMenu button {color:#ffffff !important;opacity:1 !important;}
+        .stAppHeader svg, .stAppToolbar svg, [data-testid="stHeader"] svg, [data-testid="stToolbar"] svg, #MainMenu svg {color:#ffffff !important;opacity:1 !important;filter:none !important;}
+        .stAppHeader svg *, .stAppToolbar svg *, [data-testid="stHeader"] svg *, [data-testid="stToolbar"] svg *, #MainMenu svg * {opacity:1 !important;}
+        .stAppHeader span, .stAppToolbar span, [data-testid="stHeader"] span, [data-testid="stToolbar"] span, #MainMenu span {color:#ffffff !important;opacity:1 !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#191a21 !important;border-color:#30313a !important;}
         [data-testid="stAlert"], [data-testid="stAlert"] *, [role="alert"], [role="alert"] *, [data-baseweb="notification"], [data-baseweb="notification"] * {background-color:#202b3b !important;color:#f4f4f6 !important;border-color:#35465d !important;}
         .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
@@ -58,10 +59,11 @@ def apply_theme(dark_mode):
         .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
         .stApp button:not([role="switch"]), .stApp button:not([role="switch"]) * {background-color:#ffffff !important;color:#202127 !important;border-color:#d5d7dc !important;}
         [data-testid="stHeader"] {background:rgba(245,246,248,.94) !important;}
-        .stAppHeader button, .stAppHeader [role="button"], .stAppToolbar button, [data-testid="stHeader"] button, [data-testid="stHeader"] [role="button"], [data-testid="stToolbar"] button, [data-testid="stToolbarActions"] button {color:#202127 !important;opacity:1 !important;background-color:#ffffff !important;border-color:#d5d7dc !important;}
-        .stAppHeader svg, .stAppToolbar svg, [data-testid="stHeader"] svg, [data-testid="stToolbar"] svg {filter:none !important;opacity:1 !important;}
-        .stAppHeader svg *, .stAppToolbar svg *, [data-testid="stHeader"] svg *, [data-testid="stToolbar"] svg * {opacity:1 !important;}
-        .stAppHeader span, .stAppToolbar span, [data-testid="stHeader"] span, [data-testid="stToolbar"] span {color:#202127 !important;opacity:1 !important;}
+        .stAppHeader, .stAppToolbar, [data-testid="stHeader"], [data-testid="stToolbar"] {opacity:1 !important;}
+        .stAppHeader button, .stAppToolbar button, [data-testid="stHeader"] button, [data-testid="stToolbar"] button, #MainMenu button {color:#202127 !important;opacity:1 !important;}
+        .stAppHeader svg, .stAppToolbar svg, [data-testid="stHeader"] svg, [data-testid="stToolbar"] svg, #MainMenu svg {color:#202127 !important;opacity:1 !important;filter:none !important;}
+        .stAppHeader svg *, .stAppToolbar svg *, [data-testid="stHeader"] svg *, [data-testid="stToolbar"] svg *, #MainMenu svg * {opacity:1 !important;}
+        .stAppHeader span, .stAppToolbar span, [data-testid="stHeader"] span, [data-testid="stToolbar"] span, #MainMenu span {color:#202127 !important;opacity:1 !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#ffffff !important;border-color:#dfe1e6 !important;}
         [data-testid="stAlert"], [data-testid="stAlert"] *, [role="alert"], [role="alert"] *, [data-baseweb="notification"], [data-baseweb="notification"] * {background-color:#eaf3ff !important;color:#202127 !important;border-color:#d7e8ff !important;}
         .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
@@ -82,7 +84,9 @@ def apply_theme(dark_mode):
         .media-card-title {height:3.1em;line-height:1.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:700;}
         .media-card-poster-placeholder {height:270px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#eceef2;color:#626670 !important;}
         """
-    st.html(f"<style>{css}</style>")
+    # Put the stylesheet in the app document so the Streamlit header toolbar
+    # (which sits outside .stApp) receives the same light/dark colors.
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
 def login_screen():
