@@ -20,22 +20,26 @@ def apply_theme(dark_mode):
         css = """
         :root {color-scheme:dark;--background-color:#101116;--secondary-background-color:#191a21;--text-color:#f4f4f6;}
         .stApp, [data-testid="stAppViewContainer"] {background:#101116 !important;color:#f4f4f6 !important;}
+        .stApp * {color:#f4f4f6 !important;}
         [data-testid="stSidebar"] {background:#18191f !important;}
         [data-testid="stHeader"] {background:rgba(16,17,22,.92) !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#191a21 !important;border-color:#30313a !important;}
         input, textarea, [data-baseweb="select"] > div {background:#202129 !important;color:#f4f4f6 !important;}
-        [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], label, h1, h2, h3, h4, p {color:#f4f4f6 !important;}
+        input::placeholder, textarea::placeholder {color:#b9beca !important;opacity:1 !important;}
+        [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {color:#c3c7d0 !important;}
         button {color:#f4f4f6 !important;}
         """
     else:
         css = """
         :root {color-scheme:light;--background-color:#f5f6f8;--secondary-background-color:#ffffff;--text-color:#202127;}
         .stApp, [data-testid="stAppViewContainer"] {background:#f5f6f8 !important;color:#202127 !important;}
+        .stApp * {color:#202127 !important;}
         [data-testid="stSidebar"] {background:#ffffff !important;}
         [data-testid="stHeader"] {background:rgba(245,246,248,.94) !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#ffffff !important;border-color:#dfe1e6 !important;}
         input, textarea, [data-baseweb="select"] > div {background:#ffffff !important;color:#202127 !important;}
-        [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], label, h1, h2, h3, h4, p {color:#202127 !important;}
+        input::placeholder, textarea::placeholder {color:#737780 !important;opacity:1 !important;}
+        [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {color:#626670 !important;}
         button {color:#202127 !important;}
         """
     st.html(f"<style>{css}</style>")
@@ -162,33 +166,50 @@ def enable_drag_scrolling():
     st.html("""
     <script>
     document.querySelectorAll('[class*="st-key-rail-"]').forEach((wrapper) => {
-      const rail = wrapper.querySelector('[data-testid="stHorizontalBlock"]') || wrapper;
-      if (rail.dataset.dragScrollReady) return;
-      rail.dataset.dragScrollReady = "true";
-      rail.style.cursor = "grab";
+      if (wrapper.dataset.dragScrollReady) return;
+      wrapper.dataset.dragScrollReady = "true";
+      wrapper.style.userSelect = "none";
+      wrapper.style.webkitUserSelect = "none";
+      wrapper.querySelectorAll("img").forEach((image) => {
+        image.draggable = false;
+        image.style.webkitUserDrag = "none";
+      });
+
+      const findScroller = () => {
+        const candidates = [wrapper, ...wrapper.querySelectorAll("*")]
+          .filter((element) => element.scrollWidth > element.clientWidth + 2);
+        return candidates.find((element) => {
+          const overflowX = getComputedStyle(element).overflowX;
+          return overflowX === "auto" || overflowX === "scroll";
+        }) || candidates[0] || wrapper;
+      };
+
+      const scrollElement = findScroller();
+      scrollElement.style.cursor = "grab";
       let dragging = false;
       let startX = 0;
       let startScroll = 0;
-      rail.addEventListener("pointerdown", (event) => {
+      wrapper.addEventListener("pointerdown", (event) => {
         if (event.pointerType !== "mouse" || event.button !== 0) return;
         if (event.target.closest("button, a, input, textarea")) return;
+        event.preventDefault();
         dragging = true;
         startX = event.clientX;
-        startScroll = rail.scrollLeft;
-        rail.style.cursor = "grabbing";
-        rail.setPointerCapture(event.pointerId);
+        startScroll = scrollElement.scrollLeft;
+        scrollElement.style.cursor = "grabbing";
+        wrapper.setPointerCapture(event.pointerId);
       });
-      rail.addEventListener("pointermove", (event) => {
+      wrapper.addEventListener("pointermove", (event) => {
         if (!dragging) return;
         event.preventDefault();
-        rail.scrollLeft = startScroll - (event.clientX - startX);
+        scrollElement.scrollLeft = startScroll - (event.clientX - startX);
       });
       const stopDragging = () => {
         dragging = false;
-        rail.style.cursor = "grab";
+        scrollElement.style.cursor = "grab";
       };
-      rail.addEventListener("pointerup", stopDragging);
-      rail.addEventListener("pointercancel", stopDragging);
+      wrapper.addEventListener("pointerup", stopDragging);
+      wrapper.addEventListener("pointercancel", stopDragging);
     });
     </script>
     """, unsafe_allow_javascript=True)
