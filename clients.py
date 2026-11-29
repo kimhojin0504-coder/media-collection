@@ -33,6 +33,8 @@ class TMDBClient(BaseClient):
     def _make_media(self, item, media_type):
         poster = item.get("poster_path")
         poster_url = f"{self.IMAGE_URL}{poster}" if poster else ""
+        backdrop = item.get("backdrop_path")
+        backdrop_url = f"https://image.tmdb.org/t/p/w1280{backdrop}" if backdrop else poster_url
         rating = item.get("vote_average")
         rating = rating if rating and rating > 0 else None
         rating_count = item.get("vote_count")
@@ -40,12 +42,12 @@ class TMDBClient(BaseClient):
             return Movie(
                 item.get("title", "제목 없음"), item.get("overview", ""),
                 poster_url, item.get("id"), site_rating=rating, rating_count=rating_count,
-                genres=item.get("genre_ids", []),
+                genres=item.get("genre_ids", []), backdrop_url=backdrop_url,
             )
         return Series(
             item.get("name", "제목 없음"), item.get("overview", ""),
             poster_url, item.get("id"), site_rating=rating, rating_count=rating_count,
-            genres=item.get("genre_ids", []),
+            genres=item.get("genre_ids", []), backdrop_url=backdrop_url,
         )
 
     def get_popular(self, media_type="movie"):

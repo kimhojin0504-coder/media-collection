@@ -1,3 +1,4 @@
+import html
 import os
 
 import streamlit as st
@@ -21,26 +22,49 @@ def apply_theme(dark_mode):
         :root {color-scheme:dark;--background-color:#101116;--secondary-background-color:#191a21;--text-color:#f4f4f6;}
         .stApp, [data-testid="stAppViewContainer"] {background:#101116 !important;color:#f4f4f6 !important;}
         .stApp * {color:#f4f4f6 !important;}
-        [data-testid="stSidebar"] {background:#18191f !important;}
+        .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
         [data-testid="stHeader"] {background:rgba(16,17,22,.92) !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#191a21 !important;border-color:#30313a !important;}
-        input, textarea, [data-baseweb="select"] > div {background:#202129 !important;color:#f4f4f6 !important;}
-        input::placeholder, textarea::placeholder {color:#b9beca !important;opacity:1 !important;}
+        [data-testid="stAlert"] {background:#202b3b !important;border:1px solid #35465d !important;}
+        [data-testid="stAlert"] :is(p,span,div) {color:#f4f4f6 !important;}
         [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {color:#c3c7d0 !important;}
-        button {color:#f4f4f6 !important;}
+        input, textarea, [data-baseweb="select"] > div, [data-testid="stTextInput"] input {background:#202129 !important;color:#f4f4f6 !important;}
+        input::placeholder, textarea::placeholder {color:#b9beca !important;opacity:1 !important;}
+        [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button, [data-testid="stLinkButton"] a {background:#292b35 !important;color:#f4f4f6 !important;border:1px solid #484b58 !important;}
+        [data-testid="stButton"] button:hover, [data-testid="stFormSubmitButton"] button:hover {background:#373a46 !important;border-color:#858997 !important;}
+        [data-testid="stSegmentedControl"] button, [data-testid="stSegmentedControl"] [role="radio"] {background:#242630 !important;color:#e8eaf0 !important;border-color:#444752 !important;}
+        [data-testid="stSegmentedControl"] button[aria-pressed="true"], [data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"] {background:#c9364d !important;color:#fff !important;border-color:#c9364d !important;}
+        .media-card-title {color:#f4f4f6 !important;}
+        .detail-hero {color:#fff !important;}
+        .stApp [data-testid="stMarkdownContainer"] .detail-hero * {color:#fff !important;}
+        [class*="st-key-rail-"] [data-testid="stHorizontalBlock"] {cursor:grab;}
+        [class*="st-key-card-"] [data-testid="stImage"] img {width:100% !important;height:270px !important;object-fit:cover !important;border-radius:10px;user-select:none;-webkit-user-drag:none;}
+        .media-card-title {height:3.1em;line-height:1.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:700;}
+        .media-card-poster-placeholder {height:270px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#292b35;color:#c3c7d0 !important;}
         """
     else:
         css = """
         :root {color-scheme:light;--background-color:#f5f6f8;--secondary-background-color:#ffffff;--text-color:#202127;}
         .stApp, [data-testid="stAppViewContainer"] {background:#f5f6f8 !important;color:#202127 !important;}
         .stApp * {color:#202127 !important;}
-        [data-testid="stSidebar"] {background:#ffffff !important;}
+        .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
         [data-testid="stHeader"] {background:rgba(245,246,248,.94) !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#ffffff !important;border-color:#dfe1e6 !important;}
+        [data-testid="stAlert"] {background:#eaf3ff !important;border:1px solid #d7e8ff !important;}
+        [data-testid="stAlert"] :is(p,span,div) {color:#202127 !important;}
         input, textarea, [data-baseweb="select"] > div {background:#ffffff !important;color:#202127 !important;}
         input::placeholder, textarea::placeholder {color:#737780 !important;opacity:1 !important;}
         [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {color:#626670 !important;}
-        button {color:#202127 !important;}
+        [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button, [data-testid="stLinkButton"] a {background:#ffffff !important;color:#202127 !important;border:1px solid #d5d7dc !important;}
+        [data-testid="stSegmentedControl"] button, [data-testid="stSegmentedControl"] [role="radio"] {background:#ffffff !important;color:#202127 !important;border-color:#d5d7dc !important;}
+        [data-testid="stSegmentedControl"] button[aria-pressed="true"], [data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"] {background:#c9364d !important;color:#ffffff !important;border-color:#c9364d !important;}
+        .media-card-title {color:#202127 !important;}
+        .detail-hero {color:#fff !important;}
+        .stApp [data-testid="stMarkdownContainer"] .detail-hero * {color:#fff !important;}
+        [class*="st-key-rail-"] [data-testid="stHorizontalBlock"] {cursor:grab;}
+        [class*="st-key-card-"] [data-testid="stImage"] img {width:100% !important;height:270px !important;object-fit:cover !important;border-radius:10px;user-select:none;-webkit-user-drag:none;}
+        .media-card-title {height:3.1em;line-height:1.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:700;}
+        .media-card-poster-placeholder {height:270px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#eceef2;color:#626670 !important;}
         """
     st.html(f"<style>{css}</style>")
 
@@ -98,6 +122,7 @@ def media_from_record(item):
         "title": title,
         "overview": item.get("overview", ""),
         "poster_url": item.get("poster_url", ""),
+        "backdrop_url": item.get("backdrop_url", ""),
         "media_id": item.get("media_id", ""),
         "site_rating": item.get("site_rating"),
         "rating_count": item.get("rating_count"),
@@ -134,14 +159,31 @@ def site_rating_label(media):
     return f"{source} ★ {media.site_rating:.1f}/10"
 
 
+def media_genre_names(media):
+    if isinstance(media, Book):
+        return ", ".join(map(str, media.genres)) or "정보 없음"
+    genre_names = {
+        28: "액션", 12: "모험", 16: "애니메이션", 35: "코미디", 80: "범죄",
+        99: "다큐멘터리", 18: "드라마", 10751: "가족", 14: "판타지",
+        36: "역사", 27: "공포", 10402: "음악", 9648: "미스터리",
+        10749: "로맨스", 878: "SF", 10770: "TV 영화", 53: "스릴러",
+        10752: "전쟁", 37: "서부", 10759: "액션·모험", 10762: "어린이",
+        10763: "뉴스", 10764: "리얼리티", 10765: "SF·판타지", 10766: "연속극",
+        10767: "토크", 10768: "전쟁·정치",
+    }
+    names = [genre_names.get(int(genre), "") for genre in media.genres]
+    return ", ".join(name for name in names if name) or "정보 없음"
+
+
 def show_card(media, section, index):
     media_key = f"{media.__class__.__name__.lower()}_{media.media_id or media.title}_{index}"
-    with st.container(width=180, border=True):
+    safe_key = "".join(char if char.isalnum() or char in "-_" else "-" for char in f"{section}-{media_key}")
+    with st.container(width=210, height=470, border=True, key=f"card-{safe_key}"):
         if media.poster_url:
-            st.image(media.poster_url, width=160)
+            st.image(media.poster_url, width=180)
         else:
-            st.markdown("포스터 없음")
-        st.markdown(f"**{media.title}**")
+            st.markdown("<div class='media-card-poster-placeholder'>포스터 없음</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='media-card-title'>{html.escape(media.title)}</div>", unsafe_allow_html=True)
         st.caption(site_rating_label(media))
         if st.button("상세 보기", key=f"detail_{section}_{media_key}", width="stretch"):
             st.session_state.selected_media = media
@@ -165,52 +207,60 @@ def show_rail(label, items, section, empty_message="아직 표시할 작품이 �
 def enable_drag_scrolling():
     st.html("""
     <script>
-    document.querySelectorAll('[class*="st-key-rail-"]').forEach((wrapper) => {
-      if (wrapper.dataset.dragScrollReady) return;
-      wrapper.dataset.dragScrollReady = "true";
-      wrapper.style.userSelect = "none";
-      wrapper.style.webkitUserSelect = "none";
-      wrapper.querySelectorAll("img").forEach((image) => {
-        image.draggable = false;
-        image.style.webkitUserDrag = "none";
+    (() => {
+      if (window.__mediaRailDragInstalled) return;
+      window.__mediaRailDragInstalled = true;
+      const selector = '[class*="st-key-rail-"]';
+      const install = () => document.querySelectorAll(selector).forEach((wrapper) => {
+        const overflowing = [wrapper, ...wrapper.querySelectorAll("*")]
+          .filter((element) => element.scrollWidth > element.clientWidth + 4);
+        const scrollable = overflowing.filter((element) => {
+          const overflow = getComputedStyle(element).overflowX;
+          return overflow === "auto" || overflow === "scroll";
+        });
+        const scroller = scrollable.find((element) => element.dataset.testid === "stHorizontalBlock")
+          || scrollable.find((element) => element.dataset.testid === "stHorizontal")
+          || scrollable.find((element) => element.clientHeight > 180)
+          || overflowing.find((element) => element.dataset.testid === "stHorizontalBlock")
+          || wrapper;
+        if (scroller.scrollWidth > scroller.clientWidth + 4) scroller.style.overflowX = "auto";
+        scroller.style.overscrollBehaviorX = "contain";
+        if (scroller.dataset.dragScrollReady) return;
+        scroller.dataset.dragScrollReady = "true";
+        scroller.style.cursor = "grab";
+        scroller.style.userSelect = "none";
+        scroller.style.webkitUserSelect = "none";
+        scroller.querySelectorAll("img").forEach((image) => { image.draggable = false; });
+        let downX = 0, startLeft = 0, dragging = false;
+        scroller.addEventListener("pointerdown", (event) => {
+          if (event.pointerType !== "mouse" || event.button !== 0) return;
+          if (event.target.closest("button, a, input, textarea, select, [role='button']")) return;
+          dragging = true;
+          downX = event.clientX;
+          startLeft = scroller.scrollLeft;
+          scroller.style.cursor = "grabbing";
+          scroller.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        scroller.addEventListener("pointermove", (event) => {
+          if (!dragging) return;
+          if (Math.abs(event.clientX - downX) > 3) event.preventDefault();
+          scroller.scrollLeft = startLeft - (event.clientX - downX);
+        });
+        const stop = () => { dragging = false; scroller.style.cursor = "grab"; };
+        scroller.addEventListener("pointerup", stop);
+        scroller.addEventListener("pointercancel", stop);
+        scroller.addEventListener("lostpointercapture", stop);
       });
-
-      const findScroller = () => {
-        const candidates = [wrapper, ...wrapper.querySelectorAll("*")]
-          .filter((element) => element.scrollWidth > element.clientWidth + 2);
-        return candidates.find((element) => {
-          const overflowX = getComputedStyle(element).overflowX;
-          return overflowX === "auto" || overflowX === "scroll";
-        }) || candidates[0] || wrapper;
-      };
-
-      const scrollElement = findScroller();
-      scrollElement.style.cursor = "grab";
-      let dragging = false;
-      let startX = 0;
-      let startScroll = 0;
-      wrapper.addEventListener("pointerdown", (event) => {
-        if (event.pointerType !== "mouse" || event.button !== 0) return;
-        if (event.target.closest("button, a, input, textarea")) return;
-        event.preventDefault();
-        dragging = true;
-        startX = event.clientX;
-        startScroll = scrollElement.scrollLeft;
-        scrollElement.style.cursor = "grabbing";
-        wrapper.setPointerCapture(event.pointerId);
-      });
-      wrapper.addEventListener("pointermove", (event) => {
-        if (!dragging) return;
-        event.preventDefault();
-        scrollElement.scrollLeft = startScroll - (event.clientX - startX);
-      });
-      const stopDragging = () => {
-        dragging = false;
-        scrollElement.style.cursor = "grab";
-      };
-      wrapper.addEventListener("pointerup", stopDragging);
-      wrapper.addEventListener("pointercancel", stopDragging);
-    });
+      document.addEventListener("dragstart", (event) => {
+        if (event.target.closest(selector)) event.preventDefault();
+      }, true);
+      document.addEventListener("selectstart", (event) => {
+        if (event.target.closest(selector)) event.preventDefault();
+      }, true);
+      install();
+      new MutationObserver(install).observe(document.body, {childList:true, subtree:true});
+    })();
     </script>
     """, unsafe_allow_javascript=True)
 
@@ -220,38 +270,54 @@ def show_detail(media, user):
         st.session_state.selected_media = None
         st.rerun()
 
-    st.header(media.title)
-    poster_col, detail_col = st.columns([1, 3])
-    with poster_col:
-        if media.poster_url:
-            st.image(media.poster_url, width=280)
-    with detail_col:
-        st.markdown(f"**{site_rating_label(media)}**")
-        if media.rating_count:
-            st.caption(f"평가 {media.rating_count:,}개")
-        st.write(media.summary())
-        if media.external_url:
-            st.link_button("YES24 상품 페이지 열기", media.external_url)
-
-        if user.can_rate():
-            st.divider()
-            st.subheader("내 평점")
-            rating_key = f"{media.__class__.__name__.lower()}:{media.media_id}"
-            saved_rating = library.get_user_data(user.username).get("ratings", {}).get(rating_key, {})
-            rating = st.select_slider(
-                "1점부터 5점까지 선택하세요",
-                options=[1, 2, 3, 4, 5],
-                value=saved_rating.get("rating", 5),
-                key=f"detail_rating_{rating_key}",
-            )
-            if st.button("내 평점 저장", key=f"detail_save_{rating_key}"):
-                library.set_rating(user.username, media, rating)
-                st.success("평점을 저장했어요.")
-            if st.button("찜하기", key=f"detail_favorite_{rating_key}"):
+    title = html.escape(media.title)
+    backdrop = html.escape(media.backdrop_url or media.poster_url, quote=True)
+    summary = html.escape(media.overview or "작품 소개가 아직 등록되지 않았습니다.")
+    media_label = "영화" if isinstance(media, Movie) else "드라마" if isinstance(media, Series) else "도서"
+    rating_meta = site_rating_label(media)
+    if media.rating_count:
+        rating_meta += f" · 평가 {media.rating_count:,}개"
+    st.markdown(
+        f"""<section class="detail-hero" style="background-image:linear-gradient(90deg,rgba(8,9,12,.97) 0%,rgba(8,9,12,.82) 44%,rgba(8,9,12,.18) 100%),linear-gradient(0deg,rgba(8,9,12,.72),transparent 55%),url('{backdrop}');">
+        <div class="detail-hero-content"><span class="detail-kicker">{media_label} · 작품 정보</span><h1>{title}</h1>
+        <p class="detail-rating">{html.escape(rating_meta)}</p>
+        <p class="detail-overview">{summary}</p></div></section>""",
+        unsafe_allow_html=True,
+    )
+    st.html("""<style>
+    .detail-hero{min-height:390px;border-radius:18px;background-size:cover;background-position:center 30%;display:flex;align-items:flex-end;margin:8px 0 28px;padding:38px 44px;box-sizing:border-box}
+    .detail-hero-content{max-width:680px}.detail-kicker{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;opacity:.88}
+    .detail-hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;margin:.6rem 0 1rem;font-weight:800}
+    .detail-rating{font-weight:700;margin:.5rem 0}.detail-overview{font-size:1rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+    </style>""")
+    action_col = st.columns([1, 3], vertical_alignment="center")[0]
+    rating_key = f"{media.__class__.__name__.lower()}:{media.media_id}"
+    if user.can_favorite():
+        with action_col:
+            if st.button("♡ 찜하기", key=f"detail_favorite_{rating_key}", width="stretch"):
                 library.add_favorite(user.username, media)
                 st.success("찜 목록에 저장했어요.")
-        else:
-            st.info("회원으로 로그인하면 이 작품에 평점을 남기고 찜할 수 있어요.")
+        if user.can_rate():
+            activity = library.get_user_data(user.username)
+            saved_rating = activity.get("ratings", {}).get(rating_key, {})
+            st.subheader("이 작품은 어땠나요?")
+            rating_col, save_col = st.columns([3, 1], vertical_alignment="bottom")
+            with rating_col:
+                rating = st.select_slider("내 평점", options=[1, 2, 3, 4, 5], value=saved_rating.get("rating", 5), key=f"detail_rating_{rating_key}")
+            with save_col:
+                if st.button("평점 저장", key=f"detail_save_{rating_key}", width="stretch"):
+                    library.set_rating(user.username, media, rating)
+                    st.success("평점을 저장했어요.")
+    else:
+        st.info("회원으로 로그인하면 이 작품을 찜하고 평점을 남길 수 있어요.")
+    st.subheader("작품 정보")
+    detail_col, genre_col = st.columns([2, 1])
+    with detail_col:
+        st.write(media.summary())
+    with genre_col:
+        st.markdown(f"**장르 / 분류**  \n{media_genre_names(media)}")
+        if media.external_url:
+            st.link_button("YES24 상품 페이지 열기", media.external_url, width="stretch")
 
 
 def show_activity(user):
@@ -359,23 +425,15 @@ if "selected_media" not in st.session_state:
     st.session_state.selected_media = None
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
+if "app_page" not in st.session_state:
+    st.session_state.app_page = "메인"
 
 if st.session_state.current_user is None:
     login_or_signup()
     st.stop()
 
 user = st.session_state.current_user
-with st.sidebar:
-    st.write(f"사용자: **{user.username}**")
-    if not user.can_favorite():
-        st.caption("게스트 모드 · 찜과 평점은 로그인 후 이용 가능")
-    page = st.radio("메뉴", ["메인", "내 활동"])
-    if st.button("로그아웃"):
-        st.session_state.current_user = None
-        st.session_state.selected_media = None
-        st.rerun()
-
-search_col, theme_col = st.columns([5, 1], vertical_alignment="bottom")
+search_col, theme_col, profile_col = st.columns([5, 1, 1], vertical_alignment="bottom")
 with search_col:
     query = st.text_input(
         "통합 검색",
@@ -384,7 +442,19 @@ with search_col:
     )
 with theme_col:
     st.toggle("다크 모드", key="dark_mode")
+with profile_col:
+    with st.popover("👤 프로필", width="stretch"):
+        st.markdown(f"**{user.username}**")
+        if not user.can_favorite():
+            st.caption("게스트 모드 · 찜과 평점은 로그인 후 이용 가능")
+        st.radio("페이지 이동", ["메인", "내 활동"], key="app_page", label_visibility="collapsed")
+        if st.button("로그아웃", width="stretch"):
+            st.session_state.current_user = None
+            st.session_state.selected_media = None
+            st.session_state.app_page = "메인"
+            st.rerun()
 apply_theme(st.session_state.dark_mode)
+page = st.session_state.app_page
 
 if st.session_state.selected_media is not None:
     show_detail(st.session_state.selected_media, user)
