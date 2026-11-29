@@ -57,40 +57,75 @@ def login_screen():
         st.rerun()
 
 
-def show_site_rating(media):
+def site_rating_label(media):
     source = "YES24" if media.__class__.__name__ == "Book" else "TMDB"
-    rating = media.site_rating
-    if rating is None:
-        st.caption(f"{source} 평점: 아직 없음")
-        return
-    st.markdown(f"**{source} 평점: {rating:.1f} / 10**")
-    if media.rating_count:
-        st.caption(f"평가 {media.rating_count:,}개")
+    if media.site_rating is None:
+        return f"{source} 평점 정보 없음"
+    return f"{source} ★ {media.site_rating:.1f}/10"
 
 
-def show_card(media, user, section):
-    media_key = f"{media.__class__.__name__.lower()}_{media.media_id or media.title}"
-    with st.container(border=True):
-        image_col, info_col = st.columns([1, 4])
-        with image_col:
-            if media.poster_url:
-                st.image(media.poster_url, use_container_width=True)
-        with info_col:
-            st.markdown(f"**{media.title}**")
-            show_site_rating(media)
-            st.caption(media.summary())
-            detail_col, favorite_col = st.columns([1, 1])
-            with detail_col:
-                if st.button("상세 보기", key=f"detail_{section}_{media_key}"):
-                    st.session_state.selected_media = media
-                    st.rerun()
-            with favorite_col:
-                if user.can_favorite():
-                    if st.button("찜하기", key=f"fav_{section}_{media_key}"):
-                        library.add_favorite(user.username, media)
-                        st.success("찜 목록에 저장했어요.")
-                else:
-                    st.button("찜하기", key=f"guest_fav_{section}_{media_key}", disabled=True)
+def show_card(media, section, index):
+    media_key = f"{media.__class__.__name__.lower()}_{media.media_id or media.title}_{index}"
+    with st.container(width=180, border=True):
+        if media.poster_url:
+            st.image(media.poster_url, width=160)
+        else:
+            st.markdown("포스터 없음")
+        st.markdown(f"**{media.title}**")
+        st.caption(site_rating_label(media))
+        if st.button("상세 보기", key=f"detail_{section}_{media_key}", width="stretch"):
+            st.session_state.selected_media = media
+            st.rerun()
+
+
+def show_rail(label, items, section):
+    left, right = st.columns([1, 5], gap="medium", vertical_alignment="top")
+    with left:
+        st.markdown(f"#### {label}")
+        st.caption("드래그해서 더 보기 →")
+    with right:
+        if not items:
+            st.caption("표시할 작품이 없습니다.")
+            return
+        with st.container(horizontal=True, wrap=False, key=f"rail-{section}"):
+            for index, item in enumerate(items[:20]):
+                show_card(item, section, index)
+
+
+def enable_drag_scrolling():
+    st.html("""
+    <script>
+    document.querySelectorAll('[class*="st-key-rail-"]').forEach((wrapper) => {
+      const rail = wrapper.querySelector('[data-testid="stHorizontalBlock"]') || wrapper;
+      if (rail.dataset.dragScrollReady) return;
+      rail.dataset.dragScrollReady = "true";
+      rail.style.cursor = "grab";
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      rail.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        if (event.target.closest("button, a, input, textarea")) return;
+        dragging = true;
+        startX = event.clientX;
+        startScroll = rail.scrollLeft;
+        rail.style.cursor = "grabbing";
+        rail.setPointerCapture(event.pointerId);
+      });
+      rail.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        event.preventDefault();
+        rail.scrollLeft = startScroll - (event.clientX - startX);
+      });
+      const stopDragging = () => {
+        dragging = false;
+        rail.style.cursor = "grab";
+      };
+      rail.addEventListener("pointerup", stopDragging);
+      rail.addEventListener("pointercancel", stopDragging);
+    });
+    </script>
+    """, unsafe_allow_javascript=True)
 
 
 def show_detail(media, user):
@@ -102,9 +137,11 @@ def show_detail(media, user):
     poster_col, detail_col = st.columns([1, 3])
     with poster_col:
         if media.poster_url:
-            st.image(media.poster_url, use_container_width=True)
+            st.image(media.poster_url, width=280)
     with detail_col:
-        show_site_rating(media)
+        st.markdown(f"**{site_rating_label(media)}**")
+        if media.rating_count:
+            st.caption(f"평가 {media.rating_count:,}개")
         st.write(media.summary())
         if media.external_url:
             st.link_button("YES24 상품 페이지 열기", media.external_url)
@@ -149,12 +186,45 @@ def show_activity(user):
         st.caption("아직 저장한 평점이 없습니다.")
 
 
-def show_results(items, user, section):
-    if items:
-        for item in items[:10]:
-            show_card(item, user, section)
+def show_recent_and_popular_rows(tmdb, yes24, tmdb_key, yes24_key):
+    st.header("영화")
+    if tmdb_key:
+        try:
+            show_rail("최근 개봉 영화", tmdb.get_recent_movies(), "movies-recent")
+        except Exception as error:
+            st.error(f"최근 영화 목록 오류: {error}")
+        try:
+            show_rail("인기 영화", tmdb.get_popular("movie"), "movies-popular")
+        except Exception as error:
+            st.error(f"인기 영화 목록 오류: {error}")
     else:
-        st.caption("검색 결과가 없습니다.")
+        st.info("TMDB_API_KEY를 설정하면 영화 목록을 불러옵니다.")
+
+    st.header("드라마")
+    if tmdb_key:
+        try:
+            show_rail("최근 공개 드라마", tmdb.get_recent_series(), "series-recent")
+        except Exception as error:
+            st.error(f"최근 드라마 목록 오류: {error}")
+        try:
+            show_rail("인기 드라마", tmdb.get_popular("tv"), "series-popular")
+        except Exception as error:
+            st.error(f"인기 드라마 목록 오류: {error}")
+    else:
+        st.info("TMDB_API_KEY를 설정하면 드라마 목록을 불러옵니다.")
+
+    st.header("도서")
+    if yes24_key:
+        try:
+            show_rail("신간 도서", yes24.get_new_releases(), "books-recent")
+        except Exception as error:
+            st.error(f"신간 도서 목록 오류: {error}")
+        try:
+            show_rail("베스트셀러", yes24.get_popular(), "books-popular")
+        except Exception as error:
+            st.error(f"베스트셀러 목록 오류: {error}")
+    else:
+        st.info("YES24_API_KEY를 설정하면 도서 목록을 불러옵니다.")
 
 
 if "current_user" not in st.session_state:
@@ -168,7 +238,7 @@ if st.session_state.current_user is None:
 
 user = st.session_state.current_user
 st.title("🎬 미디어 컬렉션")
-st.caption("영화, 드라마, 도서를 찾아보고 나만의 컬렉션을 만들어 보세요.")
+st.caption("내 취향에 맞는 영화·드라마·책을 찾아보세요.")
 tmdb_key = os.getenv("TMDB_API_KEY", "")
 yes24_key = os.getenv("YES24_API_KEY", "")
 tmdb = TMDBClient(tmdb_key)
@@ -184,9 +254,8 @@ with st.sidebar:
         st.session_state.selected_media = None
         st.rerun()
 
-selected_media = st.session_state.selected_media
-if selected_media is not None:
-    show_detail(selected_media, user)
+if st.session_state.selected_media is not None:
+    show_detail(st.session_state.selected_media, user)
     st.stop()
 
 if page == "내 활동":
@@ -199,61 +268,20 @@ else:
     query = st.text_input("통합 검색", placeholder="영화, 드라마, 도서 제목을 검색하세요")
     if query:
         st.subheader(f"'{query}' 검색 결과")
-        left, right = st.columns(2)
-        with left:
-            st.markdown("#### 영화 · 드라마")
+        if tmdb_key:
             try:
-                show_results(tmdb.search(query), user, "tmdb_search")
+                tmdb_results = tmdb.search(query)
+                movies = [item for item in tmdb_results if item.__class__.__name__ == "Movie"]
+                series = [item for item in tmdb_results if item.__class__.__name__ == "Series"]
+                show_rail("영화 검색 결과", movies, "search-movies")
+                show_rail("드라마 검색 결과", series, "search-series")
             except Exception as error:
                 st.error(f"TMDB 검색 중 오류: {error}")
-        with right:
-            st.markdown("#### 도서")
+        if yes24_key:
             try:
-                show_results(yes24.search(query), user, "yes24_search")
+                show_rail("도서 검색 결과", yes24.search(query), "search-books")
             except Exception as error:
                 st.error(f"YES24 검색 중 오류: {error}")
     else:
-        books_tab, series_tab, movies_tab = st.tabs(["인기 도서", "인기 드라마", "인기 영화"])
-        with books_tab:
-            st.subheader("YES24 베스트셀러")
-            if yes24_key:
-                try:
-                    show_results(yes24.get_popular(), user, "yes24_popular")
-                except Exception as error:
-                    st.warning(f"YES24 API 응답을 확인해 주세요: {error}")
-            else:
-                st.info("YES24_API_KEY를 설정하면 베스트셀러를 불러옵니다.")
-
-        with series_tab:
-            choice = st.radio("드라마 목록", ["인기", "이달의", "급상승"], horizontal=True, label_visibility="collapsed")
-            st.subheader(f"{choice} 드라마")
-            if tmdb_key:
-                try:
-                    if choice == "급상승":
-                        items = tmdb.get_trending_series()
-                    elif choice == "이달의":
-                        items = tmdb.get_series_this_month()
-                    else:
-                        items = tmdb.get_popular("tv")
-                    show_results(items, user, f"series_{choice}")
-                except Exception as error:
-                    st.error(f"TMDB API 오류: {error}")
-            else:
-                st.info("TMDB_API_KEY를 설정하면 드라마 목록을 불러옵니다.")
-
-        with movies_tab:
-            choice = st.radio("영화 목록", ["인기", "이달의", "급상승"], horizontal=True, label_visibility="collapsed")
-            st.subheader(f"{choice} 영화")
-            if tmdb_key:
-                try:
-                    if choice == "급상승":
-                        items = tmdb.get_trending_movies()
-                    elif choice == "이달의":
-                        items = tmdb.get_movies_this_month()
-                    else:
-                        items = tmdb.get_popular("movie")
-                    show_results(items, user, f"movies_{choice}")
-                except Exception as error:
-                    st.error(f"TMDB API 오류: {error}")
-            else:
-                st.info("TMDB_API_KEY를 설정하면 영화 목록을 불러옵니다.")
+        show_recent_and_popular_rows(tmdb, yes24, tmdb_key, yes24_key)
+    enable_drag_scrolling()

@@ -50,6 +50,31 @@ class TMDBClient(BaseClient):
         result = self._get(f"/{media_type}/popular")
         return [self._make_media(item, media_type) for item in result.get("results", [])]
 
+    def get_recent_movies(self):
+        from datetime import date, timedelta
+
+        today = date.today()
+        start_date = (today - timedelta(days=90)).isoformat()
+        result = self._get("/discover/movie", {
+            "release_date.gte": start_date,
+            "release_date.lte": today.isoformat(),
+            "sort_by": "release_date.desc",
+            "region": "KR",
+        })
+        return [self._make_media(item, "movie") for item in result.get("results", [])]
+
+    def get_recent_series(self):
+        from datetime import date, timedelta
+
+        today = date.today()
+        start_date = (today - timedelta(days=90)).isoformat()
+        result = self._get("/discover/tv", {
+            "first_air_date.gte": start_date,
+            "first_air_date.lte": today.isoformat(),
+            "sort_by": "first_air_date.desc",
+        })
+        return [self._make_media(item, "tv") for item in result.get("results", [])]
+
     def get_trending_series(self):
         result = self._get("/trending/tv/week")
         return [self._make_media(item, "tv") for item in result.get("results", [])]
@@ -125,6 +150,13 @@ class Yes24Client(BaseClient):
 
     def get_popular(self):
         return self._get_books("/v1/category/bestseller", {"categoryId": "001", "detail": "Y"})
+
+    def get_new_releases(self):
+        return self._get_books("/v1/category/newproduct", {
+            "categoryId": "001",
+            "sort": "RegDate",
+            "detail": "Y",
+        })
 
     def search(self, query):
         return self._get_books("/v1/goods/itemList", {"query": query, "detail": "Y"})
