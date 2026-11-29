@@ -23,10 +23,11 @@ def apply_theme(dark_mode):
         .stApp, [data-testid="stAppViewContainer"] {background:#101116 !important;color:#f4f4f6 !important;}
         .stApp * {color:#f4f4f6 !important;}
         .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
+        .stApp button:not([role="switch"]), .stApp button:not([role="switch"]) * {background-color:#292b35 !important;color:#f4f4f6 !important;border-color:#484b58 !important;}
         [data-testid="stHeader"] {background:rgba(16,17,22,.92) !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#191a21 !important;border-color:#30313a !important;}
-        [data-testid="stAlert"] {background:#202b3b !important;border:1px solid #35465d !important;}
-        [data-testid="stAlert"] :is(p,span,div) {color:#f4f4f6 !important;}
+        [data-testid="stAlert"], [data-testid="stAlert"] *, [role="alert"], [role="alert"] *, [data-baseweb="notification"], [data-baseweb="notification"] * {background-color:#202b3b !important;color:#f4f4f6 !important;border-color:#35465d !important;}
+        .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {color:#f4f4f6 !important;}
         [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {color:#c3c7d0 !important;}
         input, textarea, [data-baseweb="select"] > div, [data-testid="stTextInput"] input {background:#202129 !important;color:#f4f4f6 !important;}
         input::placeholder, textarea::placeholder {color:#b9beca !important;opacity:1 !important;}
@@ -34,6 +35,9 @@ def apply_theme(dark_mode):
         [data-testid="stButton"] button:hover, [data-testid="stFormSubmitButton"] button:hover {background:#373a46 !important;border-color:#858997 !important;}
         [data-testid="stSegmentedControl"] button, [data-testid="stSegmentedControl"] [role="radio"] {background:#242630 !important;color:#e8eaf0 !important;border-color:#444752 !important;}
         [data-testid="stSegmentedControl"] button[aria-pressed="true"], [data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"] {background:#c9364d !important;color:#fff !important;border-color:#c9364d !important;}
+        .stApp [data-testid="stSegmentedControl"] *, .stApp [role="radiogroup"] * {background-color:#242630 !important;color:#f4f4f6 !important;border-color:#444752 !important;}
+        .stApp [data-testid="stSegmentedControl"] [aria-checked="true"], .stApp [data-testid="stSegmentedControl"] [aria-pressed="true"], .stApp [role="radiogroup"] [aria-checked="true"], .stApp [role="radiogroup"] [aria-pressed="true"] {background-color:#c9364d !important;color:#fff !important;}
+        .stApp [data-testid="stSegmentedControl"] [aria-checked="true"] *, .stApp [data-testid="stSegmentedControl"] [aria-pressed="true"] *, .stApp [role="radiogroup"] [aria-checked="true"] *, .stApp [role="radiogroup"] [aria-pressed="true"] * {background-color:transparent !important;color:#fff !important;}
         .media-card-title {color:#f4f4f6 !important;}
         .detail-hero {color:#fff !important;}
         .stApp [data-testid="stMarkdownContainer"] .detail-hero * {color:#fff !important;}
@@ -48,16 +52,20 @@ def apply_theme(dark_mode):
         .stApp, [data-testid="stAppViewContainer"] {background:#f5f6f8 !important;color:#202127 !important;}
         .stApp * {color:#202127 !important;}
         .stApp :is(h1,h2,h3,h4,h5,h6,p,li,label,summary), .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
+        .stApp button:not([role="switch"]), .stApp button:not([role="switch"]) * {background-color:#ffffff !important;color:#202127 !important;border-color:#d5d7dc !important;}
         [data-testid="stHeader"] {background:rgba(245,246,248,.94) !important;}
         [data-testid="stVerticalBlockBorderWrapper"] {background:#ffffff !important;border-color:#dfe1e6 !important;}
-        [data-testid="stAlert"] {background:#eaf3ff !important;border:1px solid #d7e8ff !important;}
-        [data-testid="stAlert"] :is(p,span,div) {color:#202127 !important;}
+        [data-testid="stAlert"], [data-testid="stAlert"] *, [role="alert"], [role="alert"] *, [data-baseweb="notification"], [data-baseweb="notification"] * {background-color:#eaf3ff !important;color:#202127 !important;border-color:#d7e8ff !important;}
+        .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {color:#202127 !important;}
         input, textarea, [data-baseweb="select"] > div {background:#ffffff !important;color:#202127 !important;}
         input::placeholder, textarea::placeholder {color:#737780 !important;opacity:1 !important;}
         [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {color:#626670 !important;}
         [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button, [data-testid="stLinkButton"] a {background:#ffffff !important;color:#202127 !important;border:1px solid #d5d7dc !important;}
         [data-testid="stSegmentedControl"] button, [data-testid="stSegmentedControl"] [role="radio"] {background:#ffffff !important;color:#202127 !important;border-color:#d5d7dc !important;}
         [data-testid="stSegmentedControl"] button[aria-pressed="true"], [data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"] {background:#c9364d !important;color:#ffffff !important;border-color:#c9364d !important;}
+        .stApp [data-testid="stSegmentedControl"] *, .stApp [role="radiogroup"] * {background-color:#ffffff !important;color:#202127 !important;border-color:#d5d7dc !important;}
+        .stApp [data-testid="stSegmentedControl"] [aria-checked="true"], .stApp [data-testid="stSegmentedControl"] [aria-pressed="true"], .stApp [role="radiogroup"] [aria-checked="true"], .stApp [role="radiogroup"] [aria-pressed="true"] {background-color:#c9364d !important;color:#fff !important;}
+        .stApp [data-testid="stSegmentedControl"] [aria-checked="true"] *, .stApp [data-testid="stSegmentedControl"] [aria-pressed="true"] *, .stApp [role="radiogroup"] [aria-checked="true"] *, .stApp [role="radiogroup"] [aria-pressed="true"] * {background-color:transparent !important;color:#fff !important;}
         .media-card-title {color:#202127 !important;}
         .detail-hero {color:#fff !important;}
         .stApp [data-testid="stMarkdownContainer"] .detail-hero * {color:#fff !important;}
@@ -310,6 +318,37 @@ def show_detail(media, user):
                     st.success("평점을 저장했어요.")
     else:
         st.info("회원으로 로그인하면 이 작품을 찜하고 평점을 남길 수 있어요.")
+
+    st.divider()
+    st.subheader("감상평")
+    comments = library.get_comments(media)
+    if user.can_rate():
+        with st.form(f"comment_form_{rating_key}", clear_on_submit=True):
+            comment_text = st.text_area(
+                "이 작품에 대한 생각을 남겨보세요",
+                max_chars=500,
+                placeholder="스포일러가 포함된 내용은 표시해 주세요.",
+                key=f"comment_text_{rating_key}",
+            )
+            comment_submitted = st.form_submit_button("감상평 등록", width="stretch")
+        if comment_submitted:
+            if not comment_text.strip():
+                st.error("감상평을 입력해 주세요.")
+            else:
+                library.add_comment(user.username, media, comment_text)
+                st.rerun()
+    else:
+        st.info("로그인하면 작품에 감상평을 남길 수 있어요.")
+
+    if comments:
+        for comment in comments:
+            with st.container(border=True):
+                st.markdown(f"**{html.escape(comment['username'])}** · {html.escape(comment.get('created_at', ''))}")
+                safe_text = html.escape(comment.get("text", "")).replace("\n", "<br>")
+                st.markdown(safe_text, unsafe_allow_html=True)
+    else:
+        st.caption("아직 등록된 감상평이 없습니다. 첫 감상평을 남겨보세요.")
+
     st.subheader("작품 정보")
     detail_col, genre_col = st.columns([2, 1])
     with detail_col:

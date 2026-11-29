@@ -1,6 +1,7 @@
 """A tiny JSON-backed store for favorites and ratings."""
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 
@@ -21,7 +22,35 @@ class Library:
 
     def get_user_data(self, username):
         data = self._read()
-        return data.get(username, {"favorites": [], "ratings": {}})
+        return data.get(username, {"favorites": [], "ratings": {}, "comments": []})
+
+    @staticmethod
+    def _media_key(media):
+        return media.__class__.__name__.lower(), str(media.media_id)
+
+    def add_comment(self, username, media, text):
+        data = self._read()
+        user_data = data.setdefault(username, {"favorites": [], "ratings": {}, "comments": []})
+        comments = user_data.setdefault("comments", [])
+        comments.append({
+            "media_type": media.__class__.__name__.lower(),
+            "media_id": str(media.media_id),
+            "title": media.title,
+            "text": text.strip(),
+            "created_at": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M"),
+        })
+        self._write(data)
+
+    def get_comments(self, media):
+        media_type, media_id = self._media_key(media)
+        comments = []
+        for username, user_data in self._read().items():
+            if not isinstance(user_data, dict):
+                continue
+            for comment in user_data.get("comments", []):
+                if comment.get("media_type") == media_type and str(comment.get("media_id")) == media_id:
+                    comments.append({**comment, "username": username})
+        return sorted(comments, key=lambda comment: comment.get("created_at", ""), reverse=True)
 
     def add_favorite(self, username, media):
         data = self._read()
