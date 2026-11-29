@@ -2,7 +2,7 @@
 
 
 class Media:
-    def __init__(self, title, overview="", poster_url="", media_id="", site_rating=None, rating_count=None, external_url=""):
+    def __init__(self, title, overview="", poster_url="", media_id="", site_rating=None, rating_count=None, external_url="", genres=None):
         self.title = title
         self.overview = overview
         self.poster_url = poster_url
@@ -10,6 +10,7 @@ class Media:
         self.site_rating = site_rating
         self.rating_count = rating_count
         self.external_url = external_url
+        self.genres = genres or []
 
     def summary(self):
         return self.overview or "소개가 아직 없습니다."
@@ -24,12 +25,13 @@ class Media:
             "site_rating": self.site_rating,
             "rating_count": self.rating_count,
             "external_url": self.external_url,
+            "genres": self.genres,
         }
 
 
 class Movie(Media):
-    def __init__(self, title, overview="", poster_url="", media_id="", runtime=None, site_rating=None, rating_count=None):
-        super().__init__(title, overview, poster_url, media_id, site_rating, rating_count)
+    def __init__(self, title, overview="", poster_url="", media_id="", runtime=None, site_rating=None, rating_count=None, genres=None):
+        super().__init__(title, overview, poster_url, media_id, site_rating, rating_count, genres=genres)
         self.runtime = runtime
 
     def summary(self):
@@ -38,8 +40,8 @@ class Movie(Media):
 
 
 class Series(Media):
-    def __init__(self, title, overview="", poster_url="", media_id="", seasons=None, episodes=None, site_rating=None, rating_count=None):
-        super().__init__(title, overview, poster_url, media_id, site_rating, rating_count)
+    def __init__(self, title, overview="", poster_url="", media_id="", seasons=None, episodes=None, site_rating=None, rating_count=None, genres=None):
+        super().__init__(title, overview, poster_url, media_id, site_rating, rating_count, genres=genres)
         self.seasons = seasons
         self.episodes = episodes
 
@@ -54,11 +56,20 @@ class Series(Media):
 
 
 class Book(Media):
-    def __init__(self, title, overview="", poster_url="", media_id="", author="", publisher="", isbn="", site_rating=None, external_url=""):
-        super().__init__(title, overview, poster_url, media_id, site_rating, external_url=external_url)
+    def __init__(self, title, overview="", poster_url="", media_id="", author="", publisher="", isbn="", site_rating=None, external_url="", genres=None, rating_count=None):
+        super().__init__(title, overview, poster_url, media_id, site_rating, rating_count, external_url, genres)
         self.author = author
         self.publisher = publisher
         self.isbn = isbn
+
+    def to_dict(self):
+        data = super().to_dict()
+        data.update({
+            "author": self.author,
+            "publisher": self.publisher,
+            "isbn": self.isbn,
+        })
+        return data
 
     def summary(self):
         text = super().summary()

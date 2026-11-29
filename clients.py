@@ -40,10 +40,12 @@ class TMDBClient(BaseClient):
             return Movie(
                 item.get("title", "제목 없음"), item.get("overview", ""),
                 poster_url, item.get("id"), site_rating=rating, rating_count=rating_count,
+                genres=item.get("genre_ids", []),
             )
         return Series(
             item.get("name", "제목 없음"), item.get("overview", ""),
             poster_url, item.get("id"), site_rating=rating, rating_count=rating_count,
+            genres=item.get("genre_ids", []),
         )
 
     def get_popular(self, media_type="movie"):
@@ -145,6 +147,7 @@ class Yes24Client(BaseClient):
                 isbn=item.get("isbn13", item.get("isbn10", "")),
                 site_rating=item.get("starScore"),
                 external_url=item.get("link", ""),
+                genres=[item.get("goodsSortNm", "")] if item.get("goodsSortNm") else [],
             ))
         return books
 
@@ -155,6 +158,21 @@ class Yes24Client(BaseClient):
         return self._get_books("/v1/category/newproduct", {
             "categoryId": "001",
             "sort": "RegDate",
+            "detail": "Y",
+        })
+
+    def get_monthly_bestsellers(self):
+        from datetime import date
+
+        return self._get_books("/v1/category/bestsellerMonthly", {
+            "categoryId": "001",
+            "date": date.today().isoformat(),
+            "detail": "Y",
+        })
+
+    def get_trending_books(self):
+        return self._get_books("/v1/category/bestsellerRealtime", {
+            "categoryId": "001",
             "detail": "Y",
         })
 
