@@ -373,6 +373,7 @@ def show_detail(media, user):
 
 def show_activity(user):
     st.header("내 활동")
+    st.button("← 메인 화면으로", key="activity_to_main", on_click=navigate_to_main, width="content")
     activity = library.get_user_data(user.username)
     st.subheader("찜 목록")
     favorites = activity.get("favorites", [])
@@ -388,6 +389,29 @@ def show_activity(user):
             st.write(f"**{item.get('title', '제목 없음')}** · {item.get('rating', '-')}점")
     else:
         st.caption("아직 저장한 평점이 없습니다.")
+    st.subheader("내 감상평")
+    comments = activity.get("comments", [])
+    if comments:
+        media_labels = {"movie": "영화", "series": "드라마", "book": "책"}
+        for comment in reversed(comments):
+            title = html.escape(comment.get("title", "제목 없음"))
+            kind = media_labels.get(comment.get("media_type", ""), "작품")
+            created_at = html.escape(comment.get("created_at", ""))
+            safe_text = html.escape(comment.get("text", "")).replace("\n", "<br>")
+            with st.container(border=True):
+                st.markdown(f"**{title}** · {kind} · {created_at}")
+                st.markdown(safe_text, unsafe_allow_html=True)
+    else:
+        st.caption("아직 작성한 감상평이 없습니다.")
+
+
+def navigate_to_main():
+    st.session_state.app_page = "메인"
+    st.session_state.selected_media = None
+
+
+def clear_selected_media():
+    st.session_state.selected_media = None
 
 
 def get_catalog_data(category, tmdb, yes24):
@@ -498,7 +522,13 @@ with profile_col:
         st.markdown(f"**{user.username}**")
         if not user.can_favorite():
             st.caption("게스트 모드 · 찜과 평점은 로그인 후 이용 가능")
-        st.radio("페이지 이동", ["메인", "내 활동"], key="app_page", label_visibility="collapsed")
+        st.radio(
+            "페이지 이동",
+            ["메인", "내 활동"],
+            key="app_page",
+            label_visibility="collapsed",
+            on_change=clear_selected_media,
+        )
         if st.button("로그아웃", width="stretch"):
             st.session_state.current_user = None
             st.session_state.selected_media = None
